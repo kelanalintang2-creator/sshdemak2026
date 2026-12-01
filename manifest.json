@@ -1,0 +1,19 @@
+{
+  "name": "e-SSH Demak 2026 — Standar Harga Satuan",
+  "short_name": "e-SSH Demak",
+  "description": "Pencarian Standar Harga Satuan Kabupaten Demak (Perbup No. 19 Tahun 2026) cepat & offline-ready.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4338ca",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+/* Custom polish untuk e-SSH Demak 2026 PWA */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scrollbar untuk modal dan tabel */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Transisi modal instan dan halus */
+.modal-panel {
+  animation: modalIn 0.14s ease-out both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Optimasi render daftar panjang agar scrolling selalu 60fps */
+.ssh-card, .ssh-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 210px;
+}

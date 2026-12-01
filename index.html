@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-SSH Demak 2026 — Standar Harga Satuan</title>
+  <meta name="description" content="Pencarian cepat Standar Harga Satuan Kabupaten Demak (Perbup No. 19 Tahun 2026)." />
+
+  <!-- PWA Manifest & Icons (Relative Path untuk GitHub Pages) -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4338ca" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+              e-SSH Demak <span class="text-indigo-600 dark:text-indigo-400">2026</span>
+            </h1>
+            <span id="envBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              Memuat...
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+            Perbup Demak No. 19 Tahun 2026 • Standar Harga Satuan
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Tombol Pasang PWA (Muncul otomatis di perangkat yang mendukung) -->
+        <button id="btnInstallPwa" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span class="hidden sm:inline">Pasang App</span>
+        </button>
+
+        <!-- Tombol Menu Admin -->
+        <button id="btnAdminMenu" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+          <svg id="adminLockIcon" class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span id="adminBtnText">Admin</span>
+          <span id="adminRabDot" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+
+        <!-- Toggle Dark Mode -->
+        <button id="btnThemeToggle" type="button" aria-label="Ganti Tema" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & SEARCH ==================== -->
+  <section class="bg-gradient-to-b from-indigo-600 via-indigo-700 to-slate-900 dark:from-indigo-950 dark:via-slate-900 dark:to-slate-950 text-white py-7 sm:py-9 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-indigo-100 mb-2.5">
+          Peraturan Bupati Demak Nomor 19 Tahun 2026 (Perubahan Kedua)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Cari Data Barang &amp; Jasa SSH Kabupaten Demak
+        </h2>
+        <p class="mt-1.5 text-sm sm:text-base text-indigo-100/85 max-w-2xl mx-auto">
+          Pencarian instan harga satuan, spesifikasi, kode rekening, hingga hierarki belanja sesuai dokumen resmi.
+        </p>
+      </div>
+
+      <div class="relative max-w-3xl mx-auto">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <input
+          id="searchInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Ketik nama barang, kode rekening (5.1.02...), spesifikasi, atau objek belanja... (Tekan '/')"
+          class="w-full pl-12 pr-24 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 text-sm sm:text-base shadow-xl border-2 border-transparent focus:border-indigo-400 focus:outline-none transition"
+        />
+        <div class="absolute inset-y-0 right-2 flex items-center gap-1">
+          <button id="btnClearSearch" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Hapus
+          </button>
+          <kbd class="hidden sm:inline-flex items-center px-2 py-1 text-[11px] font-mono font-semibold text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">/</kbd>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs">
+        <span class="text-indigo-200/80 font-medium mr-1">Populer:</span>
+        <button type="button" data-quick="Laptop" class="quick-tag px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition">Laptop</button>
+        <button type="button" data-quick="Kertas HVS" class="quick-tag px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition">Kertas HVS</button>
+        <button type="button" data-quick="Honorarium" class="quick-tag px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition">Honorarium</button>
+        <button type="button" data-quick="Perjalanan Dinas" class="quick-tag px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition">Perjalanan Dinas</button>
+        <button type="button" data-quick="AC Split" class="quick-tag px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition">AC Split</button>
+        <button type="button" data-quick="Beton" class="quick-tag px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition">Beton</button>
+        <button type="button" data-quick="5.2.02.10" class="quick-tag px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono transition">5.2.02.10</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Filter & Toolbar -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label for="filterKelompok" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Kelompok / Jenis Belanja</label>
+          <select id="filterKelompok" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">Semua Kelompok Belanja</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterLampiran" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Sumber Lampiran</label>
+          <select id="filterLampiran" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">Semua Lampiran (I &amp; II)</option>
+            <option value="Lampiran I">Lampiran I (SHS / Umum)</option>
+            <option value="Lampiran II">Lampiran II (SSH Barang/Jasa)</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterHarga" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Rentang Harga</label>
+          <select id="filterHarga" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">Semua Harga</option>
+            <option value="0-100000">≤ Rp 100.000</option>
+            <option value="100000-1000000">Rp 100.000 – Rp 1.000.000</option>
+            <option value="1000000-10000000">Rp 1.000.000 – Rp 10.000.000</option>
+            <option value="10000000-999999999999">&gt; Rp 10.000.000</option>
+            <option value="UP">Harga UP (At Cost / Pasar)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortBy" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Urutkan Hasil</label>
+          <select id="sortBy" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="relevance">Paling Relevan</option>
+            <option value="price-asc">Harga: Termurah</option>
+            <option value="price-desc">Harga: Termahal</option>
+            <option value="code-asc">Kode Rekening (A-Z)</option>
+            <option value="name-asc">Nama Barang (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          <span>Menampilkan <strong id="resultCount" class="text-slate-900 dark:text-white">0</strong> dari <strong id="totalCount" class="text-slate-900 dark:text-white">0</strong> item SSH</span>
+          <button id="btnResetFilters" type="button" class="hidden text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+            • Reset Filter
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button id="btnViewCard" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm transition flex items-center gap-1">
+              Kartu
+            </button>
+            <button id="btnViewTable" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition flex items-center gap-1">
+              Tabel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingState" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      <div class="h-44 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+      <div class="h-44 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+      <div class="h-44 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="resultsContainer"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+      <h3 class="text-base font-bold text-slate-900 dark:text-white">Data barang tidak ditemukan</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+        Coba gunakan kata kunci yang lebih singkat (misal: "Laptop", "HVS", "Beton") atau reset filter yang aktif.
+      </p>
+      <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+        Tampilkan Semua Data
+      </button>
+    </div>
+
+    <!-- Pagination -->
+    <div id="paginationBar" class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <p id="pageInfo" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+      <div id="pageButtons" class="flex items-center gap-1.5"></div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 px-4 sm:px-6 lg:px-8 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>Sumber Data: <strong>Peraturan Bupati Demak No. 19 Tahun 2026</strong> tentang Perubahan Kedua Standar Harga Satuan.</p>
+      <p>e-SSH Demak 2026 PWA • Pure REST API GAS + GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL BARANG ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" data-close="detailModal"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="modal-panel relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="mdLampiran" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/20">Lampiran II</span>
+              <span id="mdHalaman" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-black/20">Hal. 1</span>
+              <span id="mdNoUrut" class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-black/20">No. 1</span>
+            </div>
+            <h3 id="mdNamaBarang" class="text-lg sm:text-xl font-extrabold leading-snug">Nama Barang</h3>
+          </div>
+          <button type="button" data-close="detailModal" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition shrink-0">✕</button>
+        </div>
+
+        <div class="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Harga Satuan (SSH)</span>
+              <div id="mdHarga" class="text-2xl font-extrabold font-mono text-indigo-900 dark:text-indigo-200 mt-0.5">Rp 0</div>
+              <p id="mdHargaNote" class="text-[11px] text-indigo-600/80 dark:text-indigo-400/80 mt-0.5"></p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Satuan Pengukuran</span>
+              <div id="mdSatuan" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Unit</div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Sesuai Perbup Demak 19/2026</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Spesifikasi / Keterangan Teknis</h4>
+            <div id="mdSpesifikasi" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">-</div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Hierarki &amp; Klasifikasi Rekening</h4>
+              <button id="btnCopyRekening" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 border border-slate-200 dark:border-slate-600 hover:bg-indigo-50 transition">
+                Salin Kode Rekening
+              </button>
+            </div>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <div class="px-4 py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <span class="text-slate-500 dark:text-slate-400 font-medium">Kode Rekening</span>
+                <span id="mdKodeRekening" class="sm:col-span-2 font-mono font-bold text-indigo-600 dark:text-indigo-400"></span>
+              </div>
+              <div class="px-4 py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <span class="text-slate-500 dark:text-slate-400 font-medium">Uraian Rekening</span>
+                <span id="mdNamaRekening" class="sm:col-span-2 font-semibold text-slate-900 dark:text-white"></span>
+              </div>
+              <div class="px-4 py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <span class="text-slate-500 dark:text-slate-400 font-medium">Kelompok Belanja</span>
+                <span id="mdKelompok" class="sm:col-span-2 text-slate-700 dark:text-slate-300"></span>
+              </div>
+              <div class="px-4 py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <span class="text-slate-500 dark:text-slate-400 font-medium">Jenis Belanja</span>
+                <span id="mdJenis" class="sm:col-span-2 text-slate-700 dark:text-slate-300"></span>
+              </div>
+              <div class="px-4 py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1 bg-indigo-50/50 dark:bg-indigo-950/20">
+                <span class="text-indigo-700 dark:text-indigo-400 font-semibold">Objek Belanja</span>
+                <span id="mdObjekBelanja" class="sm:col-span-2 font-medium text-indigo-900 dark:text-indigo-200"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Simulasi Hitung Estimasi RAB</h4>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2">
+                <label for="calcQty" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Volume:</label>
+                <input id="calcQty" type="number" min="1" value="1" class="w-24 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span id="calcSatuan" class="text-xs text-slate-500">Unit</span>
+              </div>
+              <div class="flex-1 text-right">
+                <span class="text-xs text-slate-500 dark:text-slate-400 block">Estimasi Total</span>
+                <span id="calcTotal" class="text-lg font-extrabold font-mono text-emerald-600 dark:text-emerald-400">Rp 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <button id="btnCopySummary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:bg-slate-100 transition">
+            Salin Info Lengkap
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btnAddToRabModal" type="button" class="hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+              + Tambah ke Draft RAB
+            </button>
+            <button type="button" data-close="detailModal" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DRAFT RAB ==================== -->
+  <div id="rabModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" data-close="rabModal"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="modal-panel relative bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-5 py-4 bg-emerald-600 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold">Draft Estimasi RAB (SSH Demak 2026)</h3>
+            <p class="text-xs text-emerald-100">Kumpulkan item SSH untuk menyusun estimasi anggaran kegiatan Anda</p>
+          </div>
+          <button type="button" data-close="rabModal" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">✕</button>
+        </div>
+        <div id="rabListBody" class="p-5 max-h-[60vh] overflow-y-auto space-y-3"></div>
+        <div class="px-5 py-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs text-slate-500 dark:text-slate-400 block">Total Estimasi Pagu RAB</span>
+            <span id="rabGrandTotal" class="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">Rp 0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnClearRab" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">Kosongkan</button>
+            <button id="btnExportRabCsv" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">Unduh CSV RAB</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LOGIN ADMIN ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" data-close="adminLoginModal"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="modal-panel relative bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-slate-900 to-indigo-900 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold">Akses Menu Admin</h3>
+            <p class="text-[11px] text-indigo-200">Diverifikasi via Script Properties &amp; Sesi HMAC</p>
+          </div>
+          <button type="button" data-close="adminLoginModal" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">✕</button>
+        </div>
+
+        <form id="adminLoginForm" class="p-5 space-y-4">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password Admin</label>
+            <div class="relative">
+              <input id="adminPasswordInput" type="password" autocomplete="current-password" required placeholder="Masukkan password admin..." class="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="btnToggleAdminPass" type="button" class="absolute inset-y-0 right-0 px-3 text-xs font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Lihat</button>
+            </div>
+            <p id="adminLoginError" class="hidden mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400"></p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="button" data-close="adminLoginModal" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">Batal</button>
+            <button id="btnSubmitAdminLogin" type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">Masuk Admin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PANEL MENU ADMIN ==================== -->
+  <div id="adminMenuModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" data-close="adminMenuModal"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="modal-panel relative bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-indigo-700 to-slate-900 text-white flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <h3 class="text-base sm:text-lg font-extrabold">Panel Menu Admin</h3>
+            </div>
+            <p class="text-xs text-indigo-200">Draft RAB, Ekstrak PDF, CSV, Migrasi Database &amp; Keamanan</p>
+          </div>
+          <button type="button" data-close="adminMenuModal" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">✕</button>
+        </div>
+
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="btnOpenRab" type="button" class="text-left p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800/60 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-sm text-emerald-950 dark:text-emerald-200">Draft RAB</span>
+              <span id="rabCountBadge" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full text-xs font-extrabold bg-emerald-600 text-white">0</span>
+            </div>
+            <p class="text-[11px] text-emerald-700/80 dark:text-emerald-400/80">Kelola keranjang estimasi &amp; unduh CSV RAB</p>
+          </button>
+
+          <label for="pdfFileInput" class="cursor-pointer text-left p-4 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800/60 transition block">
+            <h4 class="font-bold text-sm text-rose-950 dark:text-rose-200 mb-1.5">Ekstrak PDF (330 Hal)</h4>
+            <p class="text-[11px] text-rose-700/80 dark:text-rose-400/80">Ekstrak PDF Perbup 19/2026 &amp; sync ke Sheets</p>
+            <input id="pdfFileInput" type="file" accept=".pdf" class="hidden" />
+          </label>
+
+          <label for="csvFileInput" class="cursor-pointer text-left p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition block">
+            <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 mb-1.5">Impor CSV</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Muat data CSV lokal &amp; sync ke Google Sheets</p>
+            <input id="csvFileInput" type="file" accept=".csv" class="hidden" />
+          </label>
+
+          <button id="btnOpenMigrate" type="button" class="text-left p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800/60 transition">
+            <h4 class="font-bold text-sm text-amber-950 dark:text-amber-200 mb-1.5">Migrasi Database</h4>
+            <p class="text-[11px] text-amber-700/80 dark:text-amber-400/80">Pindai (Dry-Run) &amp; Delta-Sync dari Sheet lama</p>
+          </button>
+
+          <button id="btnOpenSecurity" type="button" class="sm:col-span-2 text-left p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/50 border border-indigo-200 dark:border-indigo-800/60 transition flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-sm text-indigo-950 dark:text-indigo-200">Pengaturan, Cache Turbo &amp; Keamanan</h4>
+              <p class="text-[11px] text-indigo-700/80 dark:text-indigo-400/80">Ganti password admin, segarkan cache server, dan cek status koneksi</p>
+            </div>
+            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0">Buka →</span>
+          </button>
+        </div>
+
+        <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button id="btnLogoutAdmin" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 transition">
+            Kunci Mode Admin
+          </button>
+          <button type="button" data-close="adminMenuModal" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL MIGRASI DATABASE ==================== -->
+  <div id="migrateModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" data-close="migrateModal"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="modal-panel relative bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-amber-600 to-orange-600 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">Migrasi &amp; Delta-Sync Database</h3>
+            <p class="text-xs text-amber-100">Spreadsheet lama hanya dibaca (tidak dimodifikasi) • Upsert idempoten</p>
+          </div>
+          <button type="button" data-close="migrateModal" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">✕</button>
+        </div>
+
+        <div class="p-5 space-y-4 text-sm">
+          <div>
+            <label for="migSourceInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">ID atau URL Spreadsheet Lama</label>
+            <input id="migSourceInput" type="text" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="migSheetInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nama Sheet Sumber</label>
+            <input id="migSheetInput" type="text" value="Data_SSH" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+
+          <div id="migResultBox" class="hidden p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button id="btnMigScan" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-900/50 dark:text-amber-200 transition">
+              1. Pindai (Dry-Run)
+            </button>
+            <button id="btnMigRun" type="button" disabled class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40 transition">
+              2. Jalankan Delta-Sync
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KEAMANAN & CACHE ==================== -->
+  <div id="securityModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" data-close="securityModal"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="modal-panel relative bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">Pengaturan, Cache &amp; Keamanan</h3>
+            <p class="text-xs text-slate-300">Kelola CacheX Turbo &amp; Password Admin Script Properties</p>
+          </div>
+          <button type="button" data-close="securityModal" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">✕</button>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <!-- Cache Control -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Cache Server &amp; Lokal</h4>
+              <p id="cacheMetaText" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Segarkan jika data Google Sheets diubah manual.</p>
+            </div>
+            <button id="btnRefreshCache" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shrink-0 transition">
+              Segarkan Cache
+            </button>
+          </div>
+
+          <!-- Ganti Password -->
+          <form id="changePassForm" class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ubah Password Admin</h4>
+            <input id="oldPassInput" type="password" required placeholder="Password saat ini..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="newPassInput" type="password" required minlength="8" placeholder="Password baru (minimal 8 karakter)..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btnSavePass" type="submit" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-indigo-600 text-white hover:opacity-90 transition">
+              Simpan Password Baru
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EKSTRAKTOR PDF ==================== -->
+  <div id="pdfModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+    <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="modal-panel relative bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-rose-600 to-indigo-600 text-white flex items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">Ekstraktor PDF SSH Demak</h3>
+            <p class="text-xs text-rose-100">Membaca struktur rekening, barang &amp; harga otomatis</p>
+          </div>
+          <button id="btnClosePdfModal" type="button" data-close="pdfModal" class="hidden p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">✕</button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span id="pdfStatusText" class="text-slate-700 dark:text-slate-200">Menyiapkan...</span>
+              <span id="pdfPercentText" class="font-mono text-indigo-600 dark:text-indigo-400">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="pdfProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-200"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <span class="block text-[11px] text-slate-500">Halaman</span>
+              <span id="pdfStatPages" class="text-base font-extrabold font-mono">0 / 0</span>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900">
+              <span class="block text-[11px] text-indigo-600 dark:text-indigo-400">Total Item</span>
+              <span id="pdfStatItems" class="text-base font-extrabold font-mono text-indigo-700 dark:text-indigo-300">0</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900">
+              <span class="block text-[11px] text-emerald-600 dark:text-emerald-400">Status</span>
+              <span id="pdfStatState" class="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">Proses</span>
+            </div>
+          </div>
+
+          <div id="pdfDiagBox" class="hidden p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 space-y-2.5">
+            <p id="pdfDiagMsg" class="leading-relaxed"></p>
+            <button id="btnRunOcr" type="button" class="hidden w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold transition">
+              Jalankan OCR Otomatis pada Halaman Gambar
+            </button>
+          </div>
+
+          <div id="pdfDoneActions" class="hidden space-y-2.5 pt-1">
+            <button id="btnSyncToSheets" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+              Simpan Otomatis ke Google Sheets (REST API)
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="btnDownloadExtractedCsv" type="button" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm font-bold transition">
+                Unduh File CSV
+              </button>
+              <button type="button" data-close="pdfModal" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition">
+                Mulai Pencarian →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- PDF.js CDN (defer agar tidak menghambat render pertama) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Modular App Scripts -->
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/pdf-extractor.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
